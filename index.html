@@ -682,6 +682,47 @@ body.guest .split{grid-template-columns:minmax(0,1fr)!important}
 #app .mach-head:has(.crumbs) .cnt{display:none}
 #app .crumb{font-size:14px;padding:8px 4px}
 }
+#bnav,.mbar,.mchips,.mfab{display:none}
+@media(max-width:760px){
+#app{box-sizing:border-box;padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+#app #side,#app #scrim{display:none!important}
+#app #navbtn:not(.bk){display:none!important}
+#app .mach-head .sub{display:none!important}
+#app .mach-head h2{font-size:19px!important;font-weight:600}
+#app #navbtn,#app #kb{background:none}
+#app #nbtn,#app #bup,#app .mfab{position:fixed!important;display:grid!important;place-items:center;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;border:0;border-radius:18px!important;background:#1db954;color:#fff;font-size:0;z-index:30;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+#nbtn::before,#bup::before,.mfab::before{content:'+';font:300 36px/1 Arial,sans-serif}
+#nbtn svg,#bup svg{display:none}
+#app #nmn,#app #pmn{position:fixed;top:auto;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:31}
+#app #ctx{z-index:50;bottom:calc(8px + env(safe-area-inset-bottom))}
+#xf{bottom:calc(72px + env(safe-area-inset-bottom))!important}
+body:not(.guest) #app .mbar{display:flex;align-items:center;gap:6px;padding:0 4px 8px}
+.mbar button{min-width:48px;height:36px;border:0;border-radius:18px;background:none;color:var(--ink);font:600 14px var(--font)}
+.mbar .srt{margin-right:auto;text-align:left}
+.mbar [aria-pressed=true]{background:var(--panel2)}
+#app .dwrap:not(.v-grid) .dr{position:relative;min-height:64px;align-content:center;row-gap:3px;grid-template-rows:auto!important}
+#app .dwrap:not(.v-grid) .dr>.dn{padding-left:54px;font-size:15px}
+#app .dwrap:not(.v-grid) .dr>.dn>svg{position:absolute;left:10px;top:50%;width:40px!important;height:40px!important;margin-top:-20px;padding:9px;box-sizing:border-box;border-radius:10px;background:var(--panel2)}
+#app .dwrap:not(.v-grid) .dr>.dd:not(:empty){display:block!important;grid-area:2/1;padding-left:54px;font-size:12px}
+#app .dwrap:not(.v-grid) .dr>.dd:not(:empty)::before{content:'Modified '}
+#app .dwrap:not(.v-grid) .dr>span:last-child{grid-area:1/2/span 2/3;align-self:center}
+#app .mchips{display:flex;gap:8px;overflow-x:auto;padding:0 12px 8px}
+.mchips button{flex:none;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:none;color:var(--ink);font:600 13px var(--font)}
+.mchips [aria-current=true]{background:var(--panel2)}
+body:not(.guest) #bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:41;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+#bnav button{display:grid;justify-items:center;gap:2px;border:0;background:none;color:var(--mute);font:600 12px var(--font)}
+#bnav svg{width:56px;height:30px;padding:4px 0;border-radius:15px}
+#bnav [aria-selected=true]{color:var(--ink)}
+#bnav [aria-selected=true] svg{background:var(--sel)}
+#app #set{padding-bottom:80px}
+#set #set-x,#set .st-nav [data-t=sh],#set.sh .st-nav,#set.sh .st-top{display:none!important}
+}
+@media(max-width:760px){
+#app #head #nbtn,#app #head #bup{width:60px!important;height:60px!important;min-height:60px!important;border-radius:18px!important}
+#app .dwrap.v-grid .dlist{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#app .dwrap.v-grid .dr>.ds,#app .dwrap.v-grid .dr>.dd,#app .dwrap.v-grid .dh{display:none!important}
+}
+@media(max-width:760px){body #lb{z-index:45}body #dv{z-index:46}}
 </style></head><body>
 
 <div id="auth"><div class="auth-card">
@@ -726,7 +767,7 @@ body.guest .split{grid-template-columns:minmax(0,1fr)!important}
   <div id="dv" class="hidden"><div class="dv-card"><div class="dv-bar"><span id="dv-n"></span><button class="ib" id="dv-p" type="button" title="Previous" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="dv-nx" type="button" title="Next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="ib" id="dv-dl" type="button" title="Download" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button><button class="ib" id="dv-x" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="dv-stage"></div></div></div>
   <div id="set" class="hidden"><div class="st-top"><button class="btn" id="set-x" type="button">Back</button><h1>Settings</h1></div>
 <div class="st-wrap"><nav class="st-nav" role="tablist"><button type="button" data-t="acc">Account</button><button type="button" data-t="sh">Shared links</button><button type="button" data-t="tok">GitHub token</button></nav><div>
-<section class="st-pane" data-p="acc"><h2>Account</h2><p>You stay signed in only while this tab is open.</p><span id="uav" class="hidden"></span><div class="st-row"><span>GitHub username<small id="who"></small></span></div><div class="st-row"><span>End session<small>Reloads the page and clears your keys from memory.</small></span><button class="btn danger" id="blo" type="button">Log out</button></div></section>
+<section class="st-pane" data-p="acc"><h2>Account</h2><p>You stay signed in on this device until you log out.</p><span id="uav" class="hidden"></span><div class="st-row"><span>GitHub username<small id="who"></small></span></div><div class="st-row"><span>End session<small>Reloads the page and clears your keys from memory.</small></span><button class="btn danger" id="blo" type="button">Log out</button></div></section>
 <section class="st-pane hidden" data-p="sh"><h2>Shared links</h2><p>Revoking stops a link from being opened again. Files someone already downloaded stay with them.</p><div id="st-links"></div></section>
 <section class="st-pane hidden" data-p="tok"><h2>GitHub token</h2><p>Paste a new classic token with the public_repo scope. It is encrypted here before it is saved, and takes effect within about 30 seconds.</p><form id="st-tok" autocomplete="off"><input type="text" data-pw data-paste="1" id="st-t" required placeholder="ghp_…" aria-label="New GitHub token"><button class="btn primary" type="submit">Save token</button></form></section>
 </div></div></div>
@@ -813,7 +854,7 @@ async function login(w,u,pw){
     if(t==='bad token'){$('pt-u').value=u;$('pt-e').textContent='Your saved GitHub token no longer works. Paste a new one to replace it.';tab('pat');throw Error('')}
     throw Error('Wrong username or password')}
   S={w,u,k,salt,key:await aes(ks.data,['encrypt','decrypt'])};
-  $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=u;$('uav').textContent=(u[0]||'?').toUpperCase();
+  sess('readwrite',x=>x.put(S,'cur')).catch(()=>{});$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=u;$('uav').textContent=(u[0]||'?').toUpperCase();
   $('main').innerHTML='<div class="empty">Loading&hellip;</div>';
   try{await load()}catch(x){$('st').textContent='';$('main').innerHTML='<div class="empty"><b>Could not load your files</b>'+esc((x.name||'Error')+': '+x.message)+'</div>'}
 }
@@ -1014,7 +1055,7 @@ async function build(keep){
   try{await fillAlbum();await ensureEnough(Math.max(80,keep?prev:0))}catch(e){if(tk===btok)toast('Could not load photos',6000);return}
   if(tk!==btok||space!=='photos')return;
   list=[];shown=0;usedPx=0;days=dayGroups();$('main').innerHTML='';
-  if(!days.length){$('main').innerHTML=view==='all'?'<div class="empty"><b>No photos yet</b>Press New or drop image files anywhere on this page.</div>':'<div class="empty"><b>This album is empty</b>Open All photos, right-click photos, then choose Add to album. Photos uploaded while this album is open are added to it.</div>';return}
+  if(!days.length){$('main').innerHTML=view==='all'?'<div class="empty"><b>No photos yet</b>Tap + to upload photos.</div>':'<div class="empty"><b>This album is empty</b>Open All photos, right-click photos, then choose Add to album. Photos uploaded while this album is open are added to it.</div>';return}
   more(keep?st+det.clientHeight*1.5:det.clientHeight);if(keep)det.scrollTop=st}
 function more(target){while(shown<days.length&&usedPx<target){const d=days[shown++];fillSection(mkSection(d),d);usedPx+=dayPx(d.es.length)}}
 function mkSection(d){const w=document.createElement('div'),h=document.createElement('h3'),g=document.createElement('div');
@@ -1056,6 +1097,7 @@ function renderChrome(){
   $('list').querySelectorAll('.m-item').forEach(b=>b.onclick=()=>{document.body.classList.remove('nav-open');setView(b.dataset.id)});
   $('head').innerHTML=`<div class="mach-head"><button class="btn" id="navbtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div style="min-width:0"><h2>${esc(a?a.n:'All photos')}</h2><div class="sub">${cnt} photo${cnt==1?'':'s'}</div></div><span class="sp"></span><div class="kebab-wrap"><button class="btn primary" id="bup" type="button" aria-haspopup="menu">New</button><div class="pop hidden" id="pmn"><button id="pup" type="button">Upload photos</button><button id="pnal" type="button">New album</button></div></div>`+
   (a?`<div class="kebab-wrap"><button class="btn" id="kb" type="button" aria-label="Album options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3"/></svg></button><div class="pop hidden" id="km"><button id="k-ren" type="button">Rename album</button><button class="d" id="k-del" type="button">Delete album</button></div></div>`:'')+'</div>';
+  if(MOB()){const c=document.createElement('div');c.className='mchips';c.innerHTML=items.map(x=>`<button type="button" data-id="${x.id}" aria-current="${x.id===view}">${esc(x.n)}</button>`).join('');$('head').append(c);c.querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.id))}
   $('navbtn').onclick=()=>document.body.classList.add('nav-open');$('bup').onclick=e=>{e.stopPropagation();closePops($('pmn'));$('pmn').classList.toggle('hidden')};$('pup').onclick=()=>{$('pmn').classList.add('hidden');canUp('photos')&&$('file').click()};$('pnal').onclick=()=>{$('pmn').classList.add('hidden');newAlbum()};
   if(a){
     $('kb').onclick=e=>{e.stopPropagation();closePops($('km'));$('km').classList.toggle('hidden')};
@@ -1342,6 +1384,7 @@ function inlineEdit(span,val,selEnd){return new Promise(res=>{
 const icRepo=icDrive.replace('width="20" height="20"','width="16" height="16"');
 /* in-place naming inside the sidebar list (new drive / new album): a temporary row whose name is a text box */
 async function sideNew(label,icon,create){
+  if(MOB()){closePops();const n=await askName(label);if(n)await act(()=>create(n));return}
   closePops();document.body.classList.add('nav-open');
   const l=$('list');if(!l||l.querySelector('.sn-row'))return;
   const row=document.createElement('button');row.type='button';row.className='m-item sn-row'+(icon?' rp':'');
@@ -1354,7 +1397,7 @@ async function sideNew(label,icon,create){
 const newFolderDlg=async(label='New folder',p=dcur)=>{const n=await askName(label);if(!n)return;await act(async()=>{await txn(({root})=>{root.dfold['f'+hex(rand(6))]={n,p,c:Date.now()}});await reload(true)})};
 const newRepo=()=>sideNew('New drive',icRepo,async n=>{await txn(({root})=>{root.dfold['f'+hex(rand(6))]={n,p:'',c:Date.now()}});await reload(true)});
 const newFolder=async()=>{closePops();document.body.classList.remove('nav-open');const lbl=dcur===''?'New drive':'New folder';
-  const w=space==='drive'&&$('main').querySelector('.dwrap');if(!w)return newFolderDlg();
+  const w=space==='drive'&&$('main').querySelector('.dwrap');if(!w||MOB())return newFolderDlg(lbl);
   const p=dcur;let l=w.querySelector('.dlist'),made=false;
   if(!l){const em=w.querySelector('.empty');if(em)em.remove();l=document.createElement('div');l.className='dlist';w.append(l);made=true}
   const row=document.createElement('div');row.className='dr dr-new';
@@ -1426,15 +1469,15 @@ async function buildDrive(keep){
   $('navbtn').onclick=()=>document.body.classList.add('nav-open');$('nbtn').onclick=e=>{e.stopPropagation();closePops($('nmn'));$('nmn').classList.toggle('hidden')};$('drepo').onclick=newRepo;if($('dnew')){$('dnew').onclick=newFolder;$('dup').onclick=()=>canUp('drive')&&$('dfile').click();$('dfo').onclick=()=>canUp('drive')&&$('dfolder').click()}
   if(dcur===''){$('head').innerHTML='<div class="mach-head rh"><button class="btn" id="navbtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>';$('navbtn').onclick=()=>document.body.classList.add('nav-open')}
   fitCr=()=>{const box=$('crumbs');if(!box)return;let k=0;box.innerHTML=crumbsHtml(0);while(k<CR.length-1&&box.scrollWidth>box.clientWidth+1){k++;box.innerHTML=crumbsHtml(k)}box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>setFolder(b.dataset.c))};
-  fitCr();if(dcur!==''&&matchMedia('(max-width:760px)').matches){const b=$('navbtn');b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';b.setAttribute('aria-label','Back');b.onclick=()=>setFolder(ROOT.dfold[dcur].p||'');$('head').querySelector('h2').textContent=CR[CR.length-1].n}if(!window.__crz){window.__crz=1;addEventListener('resize',()=>fitCr&&fitCr())}
+  fitCr();if(dcur!==''&&matchMedia('(max-width:760px)').matches){const b=$('navbtn');b.classList.add('bk');b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';b.setAttribute('aria-label','Back');b.onclick=()=>setFolder(ROOT.dfold[dcur].p||'');$('head').querySelector('h2').textContent=CR[CR.length-1].n}if(!window.__crz){window.__crz=1;addEventListener('resize',()=>fitCr&&fitCr())}
   if(cur){$('kb').onclick=e=>{e.stopPropagation();closePops($('km'));$('km').classList.toggle('hidden')};$('k-ren').onclick=()=>renameItem(dcur);$('k-sh').onclick=()=>act(()=>shareDialog(dcur));
     $('k-del').onclick=()=>delDrive([dcur],ROOT.dfold[dcur].p)}
   const arrow=k=>k==='n'?'':dsort.k===k?(dsort.d>0?' ▲':' ▼'):'';
   $('main').innerHTML=`<div class="dwrap v-${dview}"><div class="dh"><button data-k="n" type="button">Name${arrow('n')}</button><button data-k="s" type="button">Size${arrow('s')}</button><button data-k="d" type="button">Modified${arrow('d')}</button><span></span></div>`+
     (rows.length?'<div class="dlist">'+rows.map(r=>`<div class="dr${dsel.has(r.id)?' sel':''}" data-id="${r.id}"><span class="dn">${r.dir?icFolder(r.id):icFile(r.e)}<span>${esc(r.n)}</span></span><span class="ds">${r.dir?fmt(0):fmt(r.s)}</span><span class="dd">${r.d?new Date(r.d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}</span><span><button class="dl1" type="button" title="More" aria-label="More options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button></span></div>`).join('')+'</div>':
     (dcur===''?'<div class="empty"><b>Open an existing drive or <button type="button" class="lk">create a new one</button></b>Pick a drive from the left to get started. Each drive holds its own files and folders.</div>':'<div class="empty"><b>This '+(cur&&ROOT.dfold[cur.id].p===''?'drive':'folder')+' is empty</b>Upload files, upload a folder, or drop files anywhere on this page. Large files are split into encrypted 24 MB chunks.</div>'))+'</div>';
-  if(dcur===''&&repos.length&&matchMedia('(max-width:760px)').matches){$('main').innerHTML='<div class="mdrives">'+repos.map(r=>`<button type="button" data-id="${r.id}">${icDrive}<span>${esc(r.n)}</span></button>`).join('')+'<button type="button" data-new>+ New drive</button></div>';
-    $('main').querySelector('[data-new]').onclick=e=>{e.stopPropagation();newRepo()};
+  if(dcur===''&&repos.length&&matchMedia('(max-width:760px)').matches){$('main').innerHTML='<div class="mdrives">'+repos.map(r=>`<button type="button" data-id="${r.id}">${icDrive}<span>${esc(r.n)}</span></button>`).join('')+'</div><button type="button" class="mfab" aria-label="New drive"></button>';$('head').querySelector('.mach-head').insertAdjacentHTML('beforeend','<h2>Drive</h2>');
+    $('main').querySelector('.mfab').onclick=e=>{e.stopPropagation();newRepo()};
     $('main').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>setFolder(b.dataset.id))}
   const lk=$('main').querySelector('.empty .lk');if(lk)lk.onclick=newRepo;
   $('main').querySelectorAll('.dh button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;dsort=dsort.k===k?{k,d:-dsort.d}:{k,d:1};build(true)});
@@ -1448,6 +1491,10 @@ async function buildDrive(keep){
     r.onclick=e=>{if(lpd){lpd=false;return}if(e.shiftKey&&danchor){e.preventDefault();rangeD(id);return}
       closeCtx();if(e.ctrlKey||e.metaKey||dsel.size){toggleD(id);return}
       if(id[0]==='f')setFolder(id);else openFile(DENT.get(id))}});
+  if(dcur!==''&&MOB()){const m=document.createElement('div');m.className='mbar';const g=dview==='grid';
+    m.innerHTML=`<button type="button" class="srt">Name ${dsort.k==='n'&&dsort.d<0?'↓':'↑'}</button><button type="button" data-v="list" aria-label="List view" aria-pressed="${!g}">☰</button><button type="button" data-v="grid" aria-label="Grid view" aria-pressed="${g}">▦</button>`;
+    m.querySelector('.srt').onclick=()=>{dsort={k:'n',d:dsort.k==='n'?-dsort.d:1};build(true)};
+    m.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{dview=b.dataset.v;build(true)});$('main').prepend(m)}
   renderDBar();fitDList();if(keep){det.scrollTop=st;const l=document.querySelector('.dwrap .dlist');if(l)l.scrollTop=lst}}
 /* list bottom sits a constant 18px above the end of the grey panel; the last row is simply cut off there */
 function fitDList(){const w=document.querySelector('.dwrap:not(.v-grid)'),l=w&&w.querySelector('.dlist');if(!l)return;l.style.maxHeight='';
@@ -1510,7 +1557,7 @@ $('dv-x').onclick=dvClose;$('acb').onclick=()=>{setTab('acc');$('set').classList
 addEventListener('keydown',e=>{if($('dv').classList.contains('hidden')||document.querySelector('dialog[open]'))return;
   if(e.key==='Escape')dvClose();else if(e.key==='ArrowLeft'&&e.target.tagName!=='VIDEO')dvGo(-1);else if(e.key==='ArrowRight'&&e.target.tagName!=='VIDEO')dvGo(1)});
 /* ---- logout (page reload clears all memory) ---- */
-$('blo').onclick=async()=>{if(await askConfirm('Log out?','You will be signed out and the page will reload.','Log out'))location.reload()};
+$('blo').onclick=async()=>{if(await askConfirm('Log out?','You will be signed out and the page will reload.','Log out')){await sess('readwrite',x=>x.delete('cur')).catch(()=>{});location.reload()}};
 
 
 /* ---- lock-down: no copy / cut / paste / context menu / drag, and no browser autofill or password manager prompts ---- */
@@ -1691,7 +1738,7 @@ async function revoke(tag){
 async function drawLinks(){
   const box=$('st-links');box.textContent='Loading…';
   for(const[t,x]of Object.entries(ROOT.shares))if(x.e<Date.now())await revoke(t);
-  const rows=Object.entries(ROOT.shares);box.textContent=rows.length?'':'No active links. To create one, open Drive, right-click a file or folder and choose Share link.';
+  const rows=Object.entries(ROOT.shares);box.textContent=rows.length?'':'No active links. To create one, open Drive, open the menu on a file or folder and choose Share link.';
   rows.forEach(([t,x])=>{const r=document.createElement('div');r.className='st-row';
     r.innerHTML=`<span><b>${esc(x.n)}</b><small>Expires ${new Date(x.e).toLocaleString()}. ${x.p?'Password protected.':'No password.'}</small></span><span>${x.link?'<button type="button" class="btn" data-c>Copy link</button> ':''}<button type="button" class="btn danger">Revoke</button></span>`;
     const c=r.querySelector('[data-c]');if(c)c.onclick=()=>act(async()=>{await navigator.clipboard.writeText(x.link);toast('Link copied')});
@@ -1750,5 +1797,20 @@ async function openShare(){
     if(!(window.CSS&&(CSS.supports('-webkit-text-security','disc')||CSS.supports('text-security','disc'))))box.querySelector('input').type='password';
     f.onsubmit=async ev=>{ev.preventDefault();er.textContent='Opening…';try{await show(box.querySelector('input').value)}catch(x){er.textContent=x.message}};
   }catch(x){er.textContent=x.message;box.textContent=''}}
-if(location.hash.startsWith('#s='))openShare();
+const MOB=()=>matchMedia('(max-width:760px)').matches;
+{const I={d:'M3 6.5h6l2 2.5h10v10.5H3z',p:'M4 5h16v14H4zM4 17l5-5 4 4 2.5-2.5L20 17',s:'M9 11a3 3 0 100-6 3 3 0 000 6zM3.5 19c0-3.3 2.5-5 5.5-5s5.5 1.7 5.5 5M16 6a3 3 0 010 5.5M17 14.5c2.2.5 3.5 2 3.5 4.5',g:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5'};
+  const n=document.createElement('nav');n.id='bnav';n.innerHTML=[['d','Drive'],['p','Photos'],['s','Shared'],['g','Settings']].map(([k,t])=>`<button type="button" data-n="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="${I[k]}"/></svg>${t}</button>`).join('');$('app').append(n);
+  const mark=k=>n.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.n===k));mark('d');
+  n.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.n,set=$('set');closePops();closeCtx();
+    if(k==='s'||k==='g'){set.classList.toggle('sh',k==='s');setTab(k==='s'?'sh':'acc');set.classList.remove('hidden');return mark(k)}
+    set.classList.add('hidden');const s=k==='p'?'photos':'drive';
+    if(space!==s)await setSpace(s);else if(s==='drive')await setFolder('');mark(space==='photos'?'p':'d')}}
+/* stay signed in on this device until Log out */
+function sess(mode,fn){return new Promise((res,rej)=>{const o=indexedDB.open('gphotos-session',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>rej(o.error);
+  o.onsuccess=()=>{const t=o.result.transaction('s',mode),r=fn(t.objectStore('s'));t.oncomplete=()=>{o.result.close();res(r.result)};t.onerror=()=>rej(t.error)}})}
+async function resume(){$('auth').classList.add('hidden');let s;try{s=await sess('readonly',x=>x.get('cur'))}catch{}
+  if(!s){$('auth').classList.remove('hidden');return}
+  S=s;$('app').classList.remove('hidden');$('who').textContent=S.u;$('uav').textContent=(S.u[0]||'?').toUpperCase();
+  try{await load()}catch(x){$('st').textContent='';$('main').innerHTML='<div class="empty"><b>Could not load your files</b>'+esc(x.message)+'</div>'}}
+if(location.hash.startsWith('#s='))openShare();else resume();
 </script></body></html>
