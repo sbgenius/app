@@ -3,8 +3,6 @@
 <meta name="google" content="notranslate"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gphotos</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101010">
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
 :root{--bg:#e6e9ee;--panel:#f8f9fb;--panel2:#fff;--line:#cdd3dc;--ink:#151c26;--mute:#5b6675;--accent:#1f4fd8;--ok:#1f8f4e;--warn:#b26a00;--bad:#c62d3a;--sel:#dde1e8;--card:#eef1f6;--glow:rgba(31,79,216,.12);--shadow:0 1px 2px rgba(20,30,50,.06),0 8px 28px rgba(20,30,50,.08);--go:#178a4a;--go-hi:#1fa25a;--go-edge:#0f6b37;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--font:"Segoe UI",system-ui,sans-serif}
@@ -778,7 +776,8 @@ async function login(w,u,pw){
     throw Error('Wrong username or password')}
   S={w,u,k,salt,key:await aes(ks.data,['encrypt','decrypt'])};
   $('auth').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=u;$('uav').textContent=(u[0]||'?').toUpperCase();
-  $('main').innerHTML='<div class="empty">Loading&hellip;</div>';await load();
+  $('main').innerHTML='<div class="empty">Loading&hellip;</div>';
+  try{await load()}catch(x){$('st').textContent='';$('main').innerHTML='<div class="empty"><b>Could not load your files</b>'+esc((x.name||'Error')+': '+x.message)+'</div>'}
 }
 $('f-in').addEventListener('submit',async e=>{e.preventDefault();const b=$('li-b');$('li-e').textContent='';b.disabled=true;b.textContent='Unlocking…';
   try{const w=getW('li-w');if(!w)throw Error('Enter the worker URL');await login(w,$('li-u').value.trim(),$('li-p').value);$('li-p').value=''}
@@ -1709,5 +1708,4 @@ async function openShare(){
     f.onsubmit=async ev=>{ev.preventDefault();er.textContent='Opening…';try{await show(box.querySelector('input').value)}catch(x){er.textContent=x.message}};
   }catch(x){er.textContent=x.message;box.textContent=''}}
 if(location.hash.startsWith('#s='))openShare();
-if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
