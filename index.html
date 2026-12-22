@@ -719,8 +719,8 @@ const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const sha=p=>crypto.subtle.digest('SHA-256',enc.encode(p));
 const aes=(raw,u)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,u);
-async function seal(k,data,aad){const iv=rand(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,data),o=new Uint8Array(12+ct.byteLength);o.set(iv);o.set(new Uint8Array(ct),12);return o}
-const unseal=(k,b,aad)=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:aad},k,b.slice(12))};
+async function seal(k,data,aad){const iv=rand(12),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,...(aad&&{additionalData:aad})},k,data),o=new Uint8Array(12+ct.byteLength);o.set(iv);o.set(new Uint8Array(ct),12);return o}
+const unseal=(k,b,aad)=>{b=new Uint8Array(b);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),...(aad&&{additionalData:aad})},k,b.slice(12))};
 async function pkey(pw,salt,it=600000){const m=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},m,256)}
 async function hkdf(ikm,info){const m=await crypto.subtle.importKey('raw',ikm,'HKDF',false,['deriveBits']);return crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:enc.encode(info)},m,256)}
 /* one slow derivation, then two independent keys: the worker sees "auth" and can never compute "data" */
@@ -743,7 +743,7 @@ const busy={on:false,
 /* ---- state (memory only) ---- */
 let selMode=false,S=null,photos=[],albums=[],view='all',list=[],cur=-1,sel=new Set(),anchor=null,urls={};
 const repo=()=>`repos/${S.u}/gphotos`;
-const api=(p,o={},up)=>fetch(S.w+(up?'/up/':'/gh/')+p,{...o,headers:{'X-User':S.u,'X-Key':S.k,...o.headers}});
+const api=(p,o={},up)=>fetch(S.w+(up?'/up/':'/gh/')+p,{cache:'no-store',...o,headers:{'X-User':S.u,'X-Key':S.k,...o.headers}});
 
 /* ---- auth ---- */
 let mode='in';
@@ -843,7 +843,8 @@ async function putAsset(relId,name,bytes,tag){
   const u=await apiR(`${repo()}/releases/${relId}/assets?name=${name}`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:bytes},1);
   if(!u.ok)throw Error('Upload failed');return{r:tag,a:name,id:(await u.json()).id}}
 async function findIdx(){const r=await apiR(`${repo()}/releases/tags/idx`);if(r.status===404)return null;if(!r.ok)throw Error('Could not read the index');return r.json()}
-async function readRoot(){const r=await findIdx();if(!r)return null;IDXREL=r.id;try{return norm(await unpackB(unb64(r.body)))}catch{throw Error('The index could not be decrypted')}}
+async function readRoot(){const r=await findIdx();if(!r)return null;IDXREL=r.id;let step='reading';try{const raw=unb64(r.body);step='decrypting';const plain=await unseal(S.key,raw);step='unpacking';return norm(JSON.parse(dec.decode(await gz(new Uint8Array(plain),0))))}
+  catch(x){throw Error(`The index failed while ${step} (${x.name}, ${(r.body||'').length} characters)`)}}
 async function writeRoot(root){const body=b64(await packB(root));if(body.length>124000)throw Error('Index is too large');
   const r=await apiR(`${repo()}/releases/${IDXREL}`,{method:'PATCH',body:JSON.stringify({body})});if(!r.ok)throw Error('Could not save the index')}
 async function ensureIdx(){const r=await findIdx();if(r){IDXREL=r.id;return}
