@@ -644,6 +644,28 @@ body.guest .split{grid-template-columns:minmax(0,1fr)!important}
 .st-row small{display:block;color:var(--mute);margin-top:3px}.st-row b{overflow-wrap:anywhere}
 .st-pane input{width:100%;max-width:440px;display:block;margin:0 0 12px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 @media(max-width:700px){.st-wrap{grid-template-columns:1fr;gap:18px;padding:18px}.st-nav{flex-direction:row;overflow-x:auto}.st-nav button{white-space:nowrap}}
+/* ---- phone layout ---- */
+@media(max-width:760px){
+#app .split{padding:0!important;gap:0!important}
+#app #detail{border-radius:0!important;border:0}
+#app .mach-head{padding:12px 12px 8px!important;gap:10px}
+#app .body{padding:0 8px calc(16px + env(safe-area-inset-bottom))!important}
+#app #head .btn{min-width:44px;min-height:44px;justify-content:center}
+#app .dwrap:not(.v-grid) .dh{display:none}
+#app .dwrap:not(.v-grid) .dr{grid-template-columns:auto minmax(0,1fr) 44px!important;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;min-height:60px;padding:8px 4px 8px 12px!important;align-content:center}
+#app .dwrap:not(.v-grid) .dr>.dn{grid-area:1/1/2/3;min-width:0}
+#app .dwrap:not(.v-grid) .dr>.ds{grid-area:2/1;padding-left:32px;font-size:12px;text-align:left}
+#app .dwrap:not(.v-grid) .dr>.dd{display:block!important;grid-area:2/2;font-size:12px;text-align:left}
+#app .dwrap:not(.v-grid) .dr>span:last-child{grid-area:1/3/3/4}
+#app .dr .dl1{width:44px;height:44px}
+#app #side .m-item{min-height:48px}
+#app #side .spaces button{min-height:44px}
+#app #ctx{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:80vh;overflow:auto;z-index:40;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#app #ctx button{min-height:48px;font-size:15px}
+#app .dwrap:not(.v-grid) .dr>.dn>span{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mdrives{display:grid;gap:8px;padding:4px 0}
+.mdrives button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 15px var(--font);text-align:left}
+}
 </style></head><body>
 
 <div id="auth"><div class="auth-card">
@@ -1395,6 +1417,9 @@ async function buildDrive(keep){
   $('main').innerHTML=`<div class="dwrap v-${dview}"><div class="dh"><button data-k="n" type="button">Name${arrow('n')}</button><button data-k="s" type="button">Size${arrow('s')}</button><button data-k="d" type="button">Modified${arrow('d')}</button><span></span></div>`+
     (rows.length?'<div class="dlist">'+rows.map(r=>`<div class="dr${dsel.has(r.id)?' sel':''}" data-id="${r.id}"><span class="dn">${r.dir?icFolder(r.id):icFile(r.e)}<span>${esc(r.n)}</span></span><span class="ds">${r.dir?fmt(0):fmt(r.s)}</span><span class="dd">${r.d?new Date(r.d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):''}</span><span><button class="dl1" type="button" title="More" aria-label="More options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button></span></div>`).join('')+'</div>':
     (dcur===''?'<div class="empty"><b>Open an existing drive or <button type="button" class="lk">create a new one</button></b>Pick a drive from the left to get started. Each drive holds its own files and folders.</div>':'<div class="empty"><b>This '+(cur&&ROOT.dfold[cur.id].p===''?'drive':'folder')+' is empty</b>Upload files, upload a folder, or drop files anywhere on this page. Large files are split into encrypted 24 MB chunks.</div>'))+'</div>';
+  if(dcur===''&&repos.length&&matchMedia('(max-width:760px)').matches){$('main').innerHTML='<div class="mdrives">'+repos.map(r=>`<button type="button" data-id="${r.id}">${icDrive}<span>${esc(r.n)}</span></button>`).join('')+'<button type="button" data-new>+ New drive</button></div>';
+    $('main').querySelector('[data-new]').onclick=e=>{e.stopPropagation();newRepo()};
+    $('main').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>setFolder(b.dataset.id))}
   const lk=$('main').querySelector('.empty .lk');if(lk)lk.onclick=newRepo;
   $('main').querySelectorAll('.dh button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;dsort=dsort.k===k?{k,d:-dsort.d}:{k,d:1};build(true)});
   $('main').querySelectorAll('.dr').forEach(r=>{const id=r.dataset.id;let lp=0,lpd=false;
