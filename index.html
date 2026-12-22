@@ -666,6 +666,22 @@ body.guest .split{grid-template-columns:minmax(0,1fr)!important}
 .mdrives{display:grid;gap:8px;padding:4px 0}
 .mdrives button{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:600 15px var(--font);text-align:left}
 }
+#upbtn{display:none}
+@media(max-width:760px){
+#upbtn{display:inline-flex!important;align-items:center}
+#app .dwrap:not(.v-grid) .dr>.ds,#app .dwrap:not(.v-grid) .dr>.dd{display:none!important}
+#app .dwrap:not(.v-grid) .dr{grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:auto;min-height:56px}
+#app .dwrap:not(.v-grid) .dr>.dn{grid-area:1/1}
+#app .dwrap:not(.v-grid) .dr>span:last-child{grid-area:1/2}
+#app .mach-head:has(.crumbs){flex-wrap:wrap;align-items:center;padding:12px 12px 8px!important}
+#app .mach-head:has(.crumbs)>div:not(.kebab-wrap),#app .mach-head:has(.crumbs)>.sp{display:contents}
+#app .mach-head:has(.crumbs) h2{order:1;flex:1 1 0;min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .mach-head:has(.crumbs)>.btn{order:0}
+#app .mach-head:has(.crumbs)>.kebab-wrap{order:2}
+#app .mach-head:has(.crumbs) .sub{order:3;flex:0 0 100%;margin:0;min-height:36px;padding:0 10px;background:var(--panel);border-radius:8px}
+#app .mach-head:has(.crumbs) .cnt{display:none}
+#app .crumb{font-size:14px;padding:8px 4px}
+}
 </style></head><body>
 
 <div id="auth"><div class="auth-card">
@@ -1410,7 +1426,7 @@ async function buildDrive(keep){
   $('navbtn').onclick=()=>document.body.classList.add('nav-open');$('nbtn').onclick=e=>{e.stopPropagation();closePops($('nmn'));$('nmn').classList.toggle('hidden')};$('drepo').onclick=newRepo;if($('dnew')){$('dnew').onclick=newFolder;$('dup').onclick=()=>canUp('drive')&&$('dfile').click();$('dfo').onclick=()=>canUp('drive')&&$('dfolder').click()}
   if(dcur===''){$('head').innerHTML='<div class="mach-head rh"><button class="btn" id="navbtn" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>';$('navbtn').onclick=()=>document.body.classList.add('nav-open')}
   fitCr=()=>{const box=$('crumbs');if(!box)return;let k=0;box.innerHTML=crumbsHtml(0);while(k<CR.length-1&&box.scrollWidth>box.clientWidth+1){k++;box.innerHTML=crumbsHtml(k)}box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>setFolder(b.dataset.c))};
-  fitCr();if(!window.__crz){window.__crz=1;addEventListener('resize',()=>fitCr&&fitCr())}
+  fitCr();if(dcur!==''&&matchMedia('(max-width:760px)').matches){const b=$('navbtn');b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';b.setAttribute('aria-label','Back');b.onclick=()=>setFolder(ROOT.dfold[dcur].p||'');$('head').querySelector('h2').textContent=CR[CR.length-1].n}if(!window.__crz){window.__crz=1;addEventListener('resize',()=>fitCr&&fitCr())}
   if(cur){$('kb').onclick=e=>{e.stopPropagation();closePops($('km'));$('km').classList.toggle('hidden')};$('k-ren').onclick=()=>renameItem(dcur);$('k-sh').onclick=()=>act(()=>shareDialog(dcur));
     $('k-del').onclick=()=>delDrive([dcur],ROOT.dfold[dcur].p)}
   const arrow=k=>k==='n'?'':dsort.k===k?(dsort.d>0?' ▲':' ▼'):'';
@@ -1701,6 +1717,7 @@ function sharedDrive(man,exp){
     DENT=new Map(here.map(e=>[e.tag,e]));DROWS=here.map(e=>e.tag);
     const trail=folder?[['',man.n],...(cwd?cwd.split('/').map((n,i,a)=>[a.slice(0,i+1).join('/'),n]):[])]:[];
     $('head').innerHTML=`<div class="mach-head"><div style="min-width:0"><h2>${esc(folder?(cwd?name(cwd):man.n):'Shared file')}</h2><div class="sub"><div class="crumbs">${trail.map(([p,n],i)=>`<button type="button" class="crumb${i===trail.length-1?' cur':''}" data-c="${esc(p)}">${esc(n)}</button>`).join('<i class="sep">/</i>')}</div><span class="cnt">Link expires ${new Date(exp).toLocaleString()}</span></div></div></div>`;
+    if(cwd){const u=document.createElement('button');u.type='button';u.id='upbtn';u.className='btn';u.setAttribute('aria-label','Back');u.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';u.onclick=()=>draw(parent(cwd));$('head').firstElementChild.prepend(u)}
     $('head').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>draw(b.dataset.c));
     const row=(key,icon,n,size,d)=>`<div class="dr" data-key="${esc(key)}"><span class="dn">${icon}<span>${esc(n)}</span></span><span class="ds">${size}</span><span class="dd">${d}</span><span>${key.startsWith('/')?'':`<button class="dl1" type="button" aria-label="More options"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></button>`}</span></div>`;
     $('main').innerHTML='<div class="dwrap v-list"><div class="dh"><button type="button">Name</button><button type="button">Size</button><button type="button">Modified</button><span></span></div>'+
